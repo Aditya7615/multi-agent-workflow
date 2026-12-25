@@ -1,0 +1,8 @@
+-r requirements.txt
+psycopg[binary]>=3.1,<4
+chromadb>=0.4,<1
+redis>=5,<6
+celery>=5.3,<6
+streamlit>=1.33,<2
+openai>=1.20,<2
+anthropic>=0.20,<1

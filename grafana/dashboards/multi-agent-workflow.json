@@ -1,0 +1,41 @@
+{
+  "title": "Multi-Agent Workflow",
+  "uid": "multi-agent-workflow",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": {"from": "now-1h", "to": "now"},
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Handoffs by Reason",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "targets": [{"expr": "sum by (reason) (rate(agent_handoffs_total[2m]))", "legendFormat": "{{reason}}"}]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Workflow Outcomes",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "targets": [{"expr": "sum by (outcome) (increase(agent_workflows_total[5m]))", "legendFormat": "{{outcome}}"}]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Approval Requests and Loop Guards",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+      "targets": [
+        {"expr": "sum(rate(agent_approval_requests_total[2m]))", "legendFormat": "approvals/s"},
+        {"expr": "sum(rate(agent_loop_guards_total[2m]))", "legendFormat": "loop guards/s"}
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Active Workflows",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "targets": [{"expr": "agent_workflows_active", "legendFormat": "active"}]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-12-25T15:47:50.512323+00:00",
+  "backends": {
+    "trace": "json-file",
+    "memory": "memory",
+    "llm_provider": "deterministic",
+    "checkpointer": "langgraph.MemorySaver",
+    "human_approval": "langgraph.types.interrupt + Command(resume=...)"
+  },
+  "scenarios": [
+    {
+      "name": "routine_auto_approve",
+      "ticket_id": "demo-routine",
+      "status": "auto_completed",
+      "human_required": false,
+      "handoffs": 6,
+      "steps": 6,
+      "latency_ms": 7.38
+    },
+    {
+      "name": "high_risk_human_approve",
+      "ticket_id": "demo-refund-approve",
+      "status": "human_approved",
+      "approval_reason": "high_risk",
+      "human_required": true,
+      "handoffs": 7,
+      "steps": 7,
+      "latency_ms": 5.04
+    },
+    {
+      "name": "high_risk_human_reject",
+      "ticket_id": "demo-refund-reject",
+      "status": "human_rejected",
+      "human_required": true,
+      "handoffs": 7,
+      "steps": 7,
+      "latency_ms": 4.77
+    },
+    {
+      "name": "no_progress_loop_guard",
+      "ticket_id": "demo-ambiguous-loop",
+      "status": "human_approved",
+      "loop_reason": "no_progress",
+      "human_required": true,
+      "handoffs": 7,
+      "steps": 7,
+      "latency_ms": 4.59
+    },
+    {
+      "name": "max_steps_hard_cap",
+      "ticket_id": "demo-max-steps",
+      "status": "awaiting_approval",
+      "loop_reason": "max_steps",
+      "human_required": true,
+      "handoffs": 6,
+      "steps": 5,
+      "latency_ms": 2.24
+    }
+  ],
+  "summary": {
+    "scenario_count": 5,
+    "auto_completed": 1,
+    "human_approved": 2,
+    "human_rejected": 1,
+    "loop_guard_triggers": 2,
+    "handoffs_total": 33,
+    "latency_p50_ms": 2.83,
+    "latency_p95_ms": 7.38,
+    "metrics": {
+      "agent_handoffs_total": "present",
+      "agent_loop_guards_total": "present",
+      "agent_approval_requests_total": "present",
+      "agent_workflows_total": "present"
+    }
+  }
+}

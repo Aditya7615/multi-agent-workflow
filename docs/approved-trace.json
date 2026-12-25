@@ -1,0 +1,144 @@
+{
+  "thread_id": "demo-refund-approve",
+  "subject": "Duplicate charge refund request",
+  "body": "I was charged twice and need a refund for the duplicate payment.",
+  "customer_tier": "pro",
+  "customer_email": null,
+  "classification": {
+    "intent": "refund",
+    "priority": "P2",
+    "confidence": 0.8999999999999999,
+    "risk": "high",
+    "reasoning": "keyword_scores={'refund': 2, 'billing': 1, 'technical': 0, 'urgent_incident': 0}; tier=pro; retry=0",
+    "agent": "classifier:deterministic"
+  },
+  "draft": {
+    "subject": "Re: Duplicate charge refund request",
+    "body": "We reviewed your billing concern and are checking the duplicate charge. We will confirm the refund timeline shortly. We also found a related precedent (seed-001, similarity 0.6482).",
+    "tone": "empathetic",
+    "suggested_actions": [
+      "route_to_refund_queue",
+      "priority_P2",
+      "attach_ticket_context"
+    ],
+    "agent": "responder:deterministic"
+  },
+  "confidence": 0.8999999999999999,
+  "route": "human_approval",
+  "step_count": 7,
+  "retry_count": 0,
+  "fingerprints": [
+    "4f7e0f303390",
+    "9059b92ee2d0"
+  ],
+  "handoffs": [
+    {
+      "step": 1,
+      "from": "user",
+      "to": "supervisor",
+      "reason": "ticket_received",
+      "confidence": 0.0,
+      "payload_hash": "93652834203c",
+      "timestamp": "2026-12-25T15:47:50.221072+00:00"
+    },
+    {
+      "step": 1,
+      "from": "supervisor",
+      "to": "classifier",
+      "reason": "classify_intent",
+      "confidence": 0.0,
+      "payload_hash": "a0c76ce4857d",
+      "timestamp": "2026-12-25T15:47:50.221079+00:00"
+    },
+    {
+      "step": 2,
+      "from": "classifier",
+      "to": "supervisor",
+      "reason": "classification_ready",
+      "confidence": 0.8999999999999999,
+      "payload_hash": "6f19a6f6135f",
+      "timestamp": "2026-12-25T15:47:50.221294+00:00"
+    },
+    {
+      "step": 3,
+      "from": "supervisor",
+      "to": "responder",
+      "reason": "draft_reply",
+      "confidence": 0.8999999999999999,
+      "payload_hash": "2900f1b021b7",
+      "timestamp": "2026-12-25T15:47:50.221541+00:00"
+    },
+    {
+      "step": 4,
+      "from": "responder",
+      "to": "supervisor",
+      "reason": "draft_ready",
+      "confidence": 0.8999999999999999,
+      "payload_hash": "c76accfc88a3",
+      "timestamp": "2026-12-25T15:47:50.221761+00:00"
+    },
+    {
+      "step": 5,
+      "from": "supervisor",
+      "to": "human",
+      "reason": "approval_requested",
+      "confidence": 0.8999999999999999,
+      "payload_hash": "ee48d3a3fdce",
+      "timestamp": "2026-12-25T15:47:50.222032+00:00"
+    },
+    {
+      "step": 6,
+      "from": "human",
+      "to": "supervisor",
+      "reason": "approval_approve",
+      "confidence": 0.8999999999999999,
+      "payload_hash": "65576da313eb",
+      "timestamp": "2026-12-25T15:47:50.224006+00:00"
+    }
+  ],
+  "events": [
+    {
+      "step": 1,
+      "node": "supervisor_intake",
+      "timestamp": "2026-12-25T15:47:50.221065+00:00"
+    },
+    {
+      "step": 2,
+      "node": "classifier",
+      "timestamp": "2026-12-25T15:47:50.221239+00:00"
+    },
+    {
+      "step": 3,
+      "node": "supervisor_route",
+      "timestamp": "2026-12-25T15:47:50.221533+00:00"
+    },
+    {
+      "step": 4,
+      "node": "responder",
+      "timestamp": "2026-12-25T15:47:50.221736+00:00"
+    },
+    {
+      "step": 5,
+      "node": "supervisor_approval_check",
+      "timestamp": "2026-12-25T15:47:50.222015+00:00"
+    },
+    {
+      "step": 6,
+      "node": "human_approval",
+      "timestamp": "2026-12-25T15:47:50.223993+00:00"
+    },
+    {
+      "step": 7,
+      "node": "finalize",
+      "timestamp": "2026-12-25T15:47:50.224335+00:00"
+    }
+  ],
+  "status": "human_approved",
+  "loop_reason": null,
+  "approval_reason": "high_risk",
+  "human_decision": "approve",
+  "reviewer": "alex@example.com",
+  "human_note": "Verified duplicate invoice",
+  "started_at": "2026-12-25T15:47:50.220557+00:00",
+  "finished_at": "2026-12-25T15:47:50.224336+00:00"
+}

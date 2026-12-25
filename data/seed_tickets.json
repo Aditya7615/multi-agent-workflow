@@ -1,0 +1,27 @@
+[
+  {
+    "ticket_id": "seed-001",
+    "subject": "Duplicate charge on invoice",
+    "body": "I was charged twice for my subscription invoice this month. Please refund the duplicate payment."
+  },
+  {
+    "ticket_id": "seed-002",
+    "subject": "API timeout during export",
+    "body": "The export endpoint returns a timeout error when downloading more than 10,000 rows."
+  },
+  {
+    "ticket_id": "seed-003",
+    "subject": "Cannot log in after password reset",
+    "body": "After resetting my password, login fails with an invalid credentials error."
+  },
+  {
+    "ticket_id": "seed-004",
+    "subject": "Production dashboard is down",
+    "body": "Our production dashboard is down and the team cannot access reports. This is urgent."
+  },
+  {
+    "ticket_id": "seed-005",
+    "subject": "Question about plan renewal",
+    "body": "Can you clarify when our annual plan renews and how billing works?"
+  }
+]
